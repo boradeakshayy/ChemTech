@@ -1,11 +1,11 @@
 {
   "name": "Chemtech Coating Solutions",
   "short_name": "Chemtech",
-  "description": "Premium epoxy coating solutions for industrial, commercial, and residential applications",
+  "description": "Where Durability Meets Precision. Manufacturer & Service Provider of Surface Coating Solutions \u2014 Approved by CFTRI, CSIR, and VJTI.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#165a72",
+  "theme_color": "#002B5B",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -34,4 +34,4 @@
       "type": "image/png"
     }
   ]
-} 
+}

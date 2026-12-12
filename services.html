@@ -1,581 +1,1132 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Our Services - Chemtech Coating Solutions</title>
-    <meta name="description" content="Professional epoxy flooring and coating services for industrial, commercial and residential applications. View our comprehensive range of services." />
-    
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/modules/features.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-
-    <style>
-        .services-hero {
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('Reso/services-hero.jpg');
-            background-size: cover;
-            background-position: center;
-            padding: 150px 0;
-            color: white;
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .services-hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            padding: 2rem 0;
-        }
-
-        .service-category {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-            overflow: hidden;
-        }
-
-        .service-category:hover {
-            transform: translateY(-5px);
-        }
-
-        .category-header {
-            background: #002B5B;
-            color: white;
-            padding: 1.5rem;
-            text-align: center;
-        }
-
-        .category-header h3 {
-            margin: 0;
-            font-size: 1.5rem;
-        }
-
-        .category-content {
-            padding: 1.5rem;
-        }
-
-        .service-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .service-list li {
-            margin-bottom: 1.5rem;
-            padding-left: 2rem;
-            position: relative;
-        }
-
-        .service-list li:before {
-            content: "→";
-            position: absolute;
-            left: 0;
-            color: #002B5B;
-            font-weight: bold;
-        }
-
-        .service-name {
-            display: block;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 0.3rem;
-        }
-
-        .service-description {
-            display: block;
-            color: #666;
-            font-size: 0.9rem;
-        }
-
-        .details-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            padding: 4rem 0;
-        }
-
-        .detail-card {
-            text-align: center;
-            padding: 2rem;
-            background: #f8f9fa;
-            border-radius: 10px;
-            transition: all 0.3s ease;
-        }
-
-        .detail-card:hover {
-            background: #002B5B;
-            color: white;
-        }
-
-        .detail-card:hover .detail-icon {
-            background: white;
-            color: #002B5B;
-        }
-
-        .detail-icon {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 1.5rem;
-            background: #002B5B;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            transition: all 0.3s ease;
-        }
-
-        .detail-card h3 {
-            margin-bottom: 1rem;
-        }
-
-        .detail-card ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .detail-card li {
-            margin-bottom: 0.5rem;
-        }
-
-        .process-section {
-            background: #f8f9fa;
-            padding: 4rem 0;
-            margin-top: 4rem;
-        }
-
-        .process-steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .process-step {
-            text-align: center;
-            position: relative;
-        }
-
-        .step-number {
-            width: 40px;
-            height: 40px;
-            background: #002B5B;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
-            font-weight: bold;
-        }
-
-        .step-icon {
-            font-size: 2.5rem;
-            color: #002B5B;
-            margin-bottom: 1rem;
-        }
-
-        .step-title {
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .cta {
-            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('Reso/cta-bg.jpg');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            text-align: center;
-            padding: 4rem 0;
-        }
-
-        .cta h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .cta p {
-            margin-bottom: 2rem;
-            font-size: 1.2rem;
-        }
-
-        @media (max-width: 768px) {
-            .services-hero h1 {
-                font-size: 2rem;
-            }
-            
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .details-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Add these styles for mobile menu */
-        .menu-btn {
-            display: none;
-            cursor: pointer;
-            font-size: 1.5rem;
-            color: #002B5B;
-        }
-
-        @media (max-width: 768px) {
-            .menu-btn {
-                display: block;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 70%;
-                height: 100vh;
-                background: #002B5B;
-                flex-direction: column;
-                padding: 2rem;
-                transition: 0.3s;
-                z-index: 1000;
-            }
-
-            .nav-links.active {
-                right: 0;
-            }
-
-            .nav-links li {
-                margin: 1rem 0;
-            }
-
-            .nav-links a {
-                color: white;
-                font-size: 1.2rem;
-            }
-
-            .nav-links a:hover {
-                color: #4CAF50;
-            }
-
-            .contact-btn {
-                background: transparent;
-                border: 2px solid white;
-            }
-
-            .contact-btn:hover {
-                background: white;
-                color: #002B5B;
-            }
-        }
-    </style>
-</head>
-
-<body>
-    <!-- Header Section -->
-    <header>
-        <div class="container header-container">
-            <div class="logo">
-                <div class="logo-icon">
-                    <img src="Reso/portfolio/logo.svg" alt="Chemtech Logo" width="80" height="80">
-                </div>
-                <div class="logo-text">
-                    <span class="logo-name">CHEMTECH</span>
-                    <span class="logo-tagline">COATING SOLUTIONS</span>
-                </div>
-            </div>
-            <div class="menu-btn" id="menuBtn">
-                <i class="fas fa-bars"></i>
-            </div>
-            <nav>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="services.html" class="active">Services</a></li>
-                    <li><a href="products.html">Products</a></li>
-                    <li><a href="index.html#about">About</a></li>
-                    <li><a href="index.html#contact" class="contact-btn">Contact Us</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="services-hero">
-        <div class="container">
-            <h1>Our Services</h1>
-            <p>Professional coating solutions for every industry</p>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section class="services" id="services">
-        <div class="container">
-            <div class="section-header animate-slide-up">
-                <span class="section-subtitle">What We Offer</span>
-                <h2 class="section-title">Comprehensive Coating Solutions</h2>
-                <p class="section-description">Expert services tailored to your specific needs</p>
-            </div>
-
-            <div class="services-grid">
-                <!-- Protective Solutions -->
-                <div class="service-category">
-                    <div class="category-header">
-                        <h3>Protective Solutions</h3>
-                    </div>
-                    <div class="category-content">
-                        <ul class="service-list">
-                            <li>
-                                <span class="service-name">Heavy Duty Epoxy Flooring</span>
-                                <span class="service-description">Durable flooring for high-traffic industrial areas</span>
-                            </li>
-                            <li>
-                                <span class="service-name">Self Level Epoxy Flooring</span>
-                                <span class="service-description">Seamless and level flooring for commercial spaces</span>
-                            </li>
-                            <li>
-                                <span class="service-name">Chemical Resistant Coating</span>
-                                <span class="service-description">Protection against harsh chemicals</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Aesthetic Solutions -->
-                <div class="service-category">
-                    <div class="category-header">
-                        <h3>Aesthetic Solutions</h3>
-                    </div>
-                    <div class="category-content">
-                        <ul class="service-list">
-                            <li>
-                                <span class="service-name">Decorative Epoxy Flooring</span>
-                                <span class="service-description">Custom designs and patterns</span>
-                            </li>
-                            <li>
-                                <span class="service-name">Metallic Epoxy Flooring</span>
-                                <span class="service-description">Luxurious metallic finishes</span>
-                            </li>
-                            <li>
-                                <span class="service-name">Self Levelling Floor Topping</span>
-                                <span class="service-description">Smooth, seamless surfaces</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Specialized Solutions -->
-                <div class="service-category">
-                    <div class="category-header">
-                        <h3>Specialized Solutions</h3>
-                    </div>
-                    <div class="category-content">
-                        <ul class="service-list">
-                            <li>
-                                <span class="service-name">Anti-Static Flooring</span>
-                                <span class="service-description">For electronics and sensitive areas</span>
-                            </li>
-                            <li>
-                                <span class="service-name">Clean Room Flooring</span>
-                                <span class="service-description">For pharmaceutical and healthcare</span>
-                            </li>
-                            <li>
-                                <span class="service-name">Thermal Shock Resistant</span>
-                                <span class="service-description">For extreme temperature variations</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Process Section -->
-    <section class="process-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">Our Process</span>
-                <h2 class="section-title">How We Work</h2>
-                <p class="section-description">Our proven process ensures quality results every time</p>
-            </div>
-
-            <div class="process-steps">
-                <div class="process-step">
-                    <div class="step-number">1</div>
-                    <div class="step-icon">
-                        <i class="fas fa-clipboard-check"></i>
-                    </div>
-                    <h3 class="step-title">Initial Consultation</h3>
-                    <p>We assess your needs and provide expert recommendations</p>
-                </div>
-
-                <div class="process-step">
-                    <div class="step-number">2</div>
-                    <div class="step-icon">
-                        <i class="fas fa-tools"></i>
-                    </div>
-                    <h3 class="step-title">Surface Preparation</h3>
-                    <p>Thorough preparation for optimal adhesion</p>
-                </div>
-
-                <div class="process-step">
-                    <div class="step-number">3</div>
-                    <div class="step-icon">
-                        <i class="fas fa-paint-roller"></i>
-                    </div>
-                    <h3 class="step-title">Application</h3>
-                    <p>Professional application with attention to detail</p>
-                </div>
-
-                <div class="process-step">
-                    <div class="step-number">4</div>
-                    <div class="step-icon">
-                        <i class="fas fa-check-circle"></i>
-                    </div>
-                    <h3 class="step-title">Quality Check</h3>
-                    <p>Final inspection and client approval</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Additional Service Details -->
-    <section class="details-section">
-        <div class="container">
-            <div class="details-grid">
-                <div class="detail-card">
-                    <div class="detail-icon">
-                        <i class="fas fa-industry"></i>
-                    </div>
-                    <h3>Industrial Applications</h3>
-                    <ul>
-                        <li>Manufacturing Facilities</li>
-                        <li>Warehouses & Storage</li>
-                        <li>Production Areas</li>
-                        <li>Loading Docks</li>
-                    </ul>
-                </div>
-
-                <div class="detail-card">
-                    <div class="detail-icon">
-                        <i class="fas fa-building"></i>
-                    </div>
-                    <h3>Commercial Spaces</h3>
-                    <ul>
-                        <li>Retail Stores</li>
-                        <li>Office Buildings</li>
-                        <li>Healthcare Facilities</li>
-                        <li>Educational Institutions</li>
-                    </ul>
-                </div>
-
-                <div class="detail-card">
-                    <div class="detail-icon">
-                        <i class="fas fa-tools"></i>
-                    </div>
-                    <h3>Specialized Services</h3>
-                    <ul>
-                        <li>Anti-Static Flooring</li>
-                        <li>Chemical Resistant Coatings</li>
-                        <li>Thermal Shock Resistant</li>
-                        <li>Clean Room Flooring</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta">
-        <div class="container">
-            <div class="cta-content">
-                <h2>Ready to Transform Your Space?</h2>
-                <p>Contact us today for a free consultation and quote on your epoxy coating project.</p>
-                <a href="index.html#contact" class="btn btn-light">Get Started</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-container">
-                <div class="footer-about">
-                    <div class="footer-logo">
-                        <h2>CHEMTECH</h2>
-                        <p>PREMIUM EPOXY SOLUTIONS</p>
-                    </div>
-                    <p>Delivering high-quality epoxy coating and waterproofing solutions for industrial, commercial, and residential applications.</p>
-                    <div class="social-icons">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-                <div class="footer-links">
-                    <h3>Quick Links</h3>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="services.html">Services</a></li>
-                        <li><a href="products.html">Products</a></li>
-                        <li><a href="index.html#about">About</a></li>
-                        <li><a href="index.html#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-contact">
-                    <h3>Contact Info</h3>
-                    <p><i class="fas fa-user"></i> Mr. Ajay Choure, Proprietor</p>
-                    <p><i class="fas fa-phone"></i> +91 9834094310</p>
-                    <p><i class="fas fa-envelope"></i> chemtechcoating@gmail.com</p>
-                    <p><i class="fas fa-globe"></i> chemtechcoating.in</p>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2025 Chemtech Coating Solution. All Rights Reserved.</p>
-                <p><a href="https://akshayyborade.github.io/PremateSoftSolution/" target="_blank">Design by Premate Software Solution Pvt Ltd</a></p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- JavaScript -->
-    <script src="js/scripts.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surface Coating Services | Chemtech Coating Solutions</title>
+  <meta name="description" content="Manufacturer & Service Provider of Surface Coating Solutions: Epoxy, PU, EPU Flooring, Granular, Metallic & 3D Flooring, Chemical Resistance, Car Deck, Paints & Waterproofing. Approved by CFTRI, CSIR, and VJTI." />
+  <meta name="theme-color" content="#002B5B" />
+  
+    <meta name="google-site-verification" content="St28cNiqYfhH3RihEGkSjz1l77oQTbxADKy55jIX7s0" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="Reso/portfolio/logo.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="Reso/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="Reso/apple-touch-icon.png" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6LV2S02136"></script>
     <script>
-        // Mobile menu functionality
-        const menuBtn = document.getElementById('menuBtn');
-        const navLinks = document.getElementById('navLinks');
-
-        menuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            menuBtn.classList.toggle('active');
-        });
-
-        // Close menu when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!menuBtn.contains(e.target) && !navLinks.contains(e.target)) {
-                navLinks.classList.remove('active');
-                menuBtn.classList.remove('active');
-            }
-        });
-
-        // Close menu when clicking a link
-        const navItems = document.querySelectorAll('.nav-links a');
-        navItems.forEach(item => {
-            item.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                menuBtn.classList.remove('active');
-            });
-        });
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-6LV2S02136');
     </script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#002B5B', dark: '#001B3A', light: '#164675' },
+            cyanbrand: { DEFAULT: '#00AEEF', dark: '#0087C0' },
+            terracotta: { DEFAULT: '#B5381A', dark: '#8F2911', light: '#FDF1EE' },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            heading: ['Montserrat', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; color: #1A2A3A; background: #F8FAFC; }
+    h1, h2, h3, h4, .font-heading { font-family: 'Montserrat', 'Inter', sans-serif; }
+    .hero-bg {
+      background-image: linear-gradient(120deg, rgba(0, 27, 58, 0.92) 0%, rgba(0, 43, 91, 0.84) 55%, rgba(181, 56, 26, 0.52) 100%), url('Reso/Hero Image.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .ba-container { position: relative; overflow: hidden; user-select: none; }
+    .ba-after-wrap { position: absolute; inset: 0; overflow: hidden; }
+    .ba-handle-line { position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; box-shadow: 0 0 12px rgba(0,0,0,0.45); pointer-events: none; }
+    .layer-interactive { cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease; }
+    .layer-interactive:hover { filter: brightness(1.08); }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyanbrand/20 selection:text-navy">
 
-</html> 
+  <!-- Top Utility Bar -->
+  <div class="bg-navy-dark text-slate-200 text-xs py-2 px-4 hidden md:block border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-5">
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="award" class="w-3.5 h-3.5 text-cyanbrand"></i> Approved by <strong class="text-white">CFTRI • CSIR • VJTI</strong></span>
+        <span class="inline-flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-cyanbrand"></i> Karjat, Dist. Raigad, Maharashtra</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="mailto:chemtechcoating@gmail.com" class="hover:text-cyanbrand transition inline-flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5"></i> chemtechcoating@gmail.com</a>
+        <a href="tel:+919834094310" class="hover:text-cyanbrand transition inline-flex items-center gap-1.5 font-semibold text-white"><i data-lucide="phone" class="w-3.5 h-3.5 text-cyanbrand"></i> +91 9834094310</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-terracotta/10 border border-terracotta/25 flex items-center justify-center p-1.5">
+          <img src="Reso/portfolio/logo.svg" alt="Chemtech Coating Solutions Logo" class="w-full h-full object-contain" />
+        </div>
+        <div class="leading-tight">
+          <div class="font-heading font-extrabold text-navy text-sm sm:text-base tracking-tight">CHEMTECH</div>
+          <div class="text-[10px] sm:text-[11px] font-semibold text-terracotta tracking-wider uppercase">Coating Solutions</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-700" aria-label="Main navigation">
+        <a href="#home" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy transition">Home</a>
+        <a href="#about" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy transition">About</a>
+        <a href="#products" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy transition">Products</a>
+        <a href="#calculator" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy transition">Estimator</a>
+        <a href="#services" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy transition">Services</a>
+        <a href="#architectures" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy transition">Systems</a>
+        <a href="#projects" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy transition">Projects</a>
+        <a href="#contact" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-semibold shadow-sm transition">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Get Quote
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg border border-slate-200 text-navy hover:bg-slate-100">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 shadow-lg">
+      <a href="#home" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Home</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">About Us</a>
+      <a href="#products" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Product Catalog (55 Products)</a>
+      <a href="#calculator" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Material &amp; Ratio Estimator</a>
+      <a href="#services" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Coating Services (11 Systems)</a>
+      <a href="#architectures" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">System Architectures</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Projects &amp; Before/After</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-white bg-navy text-center mt-2">Request Free Quote</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-bg text-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="max-w-3xl">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-medium mb-6 backdrop-blur-sm">
+          <span class="w-2 h-2 rounded-full bg-cyanbrand"></span>
+          <span>Manufacturer &amp; Service Provider of Surface Coating Solutions</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white mb-4">
+          Where Durability Meets <span class="text-cyanbrand">Precision.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8 max-w-2xl">
+          Commercial-grade Epoxy, Polyurethane (PU), EPU flooring, decorative metallic &amp; granular systems, chemical-resistant Novolac coatings, structural repair mortars, and waterproofing—engineered and installed across India.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 mb-10">
+          <a href="#products" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-cyanbrand hover:bg-cyanbrand-dark text-navy-dark font-bold shadow-lg transition">
+            <i data-lucide="package" class="w-4 h-4"></i> Explore 55 Products
+          </a>
+          <a href="#calculator" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-semibold shadow-lg transition">
+            <i data-lucide="calculator" class="w-4 h-4"></i> Material &amp; Ratio Estimator
+          </a>
+          <a href="Reso/Chemtech-Brochure-Final.pdf" download class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold border border-white/25 transition"><i data-lucide="file-down" class="w-4 h-4"></i> Download Brochure (PDF)</a>
+        </div>
+
+        <!-- Certifications Strip -->
+        <div class="inline-flex flex-wrap items-center gap-3 bg-navy-dark/70 border border-white/15 rounded-2xl px-4 py-3 backdrop-blur-sm">
+          <span class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Tested &amp; Approved By</span>
+          <span class="px-3 py-1 rounded-lg bg-white/10 text-white font-heading font-bold text-xs tracking-wide border border-white/15">CFTRI</span>
+          <span class="px-3 py-1 rounded-lg bg-white/10 text-white font-heading font-bold text-xs tracking-wide border border-white/15">CSIR</span>
+          <span class="px-3 py-1 rounded-lg bg-white/10 text-white font-heading font-bold text-xs tracking-wide border border-white/15">VJTI</span>
+        </div>
+      </div>
+
+      <!-- 8 Core Offerings Grid -->
+      <div class="mt-14">
+        <div class="text-xs font-semibold uppercase tracking-widest text-cyanbrand mb-3">Core Surface Coating Offerings</div>
+        <div id="coreOfferingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">About Chemtech Coating Solutions</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-1">Commercial-Grade Engineering, Built on Honesty &amp; Precision</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col">
+          <div class="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center mb-4">
+            <i data-lucide="building-2" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">Company Profile</h3>
+          <p class="text-sm text-slate-600 leading-relaxed flex-1" id="aboutProfile"></p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col">
+          <div class="w-11 h-11 rounded-xl bg-terracotta text-white flex items-center justify-center mb-4">
+            <i data-lucide="target" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">Our Mission</h3>
+          <p class="text-sm text-slate-600 leading-relaxed flex-1" id="aboutMission"></p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col">
+          <div class="w-11 h-11 rounded-xl bg-cyanbrand-dark text-white flex items-center justify-center mb-4">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">Our Team</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4" id="aboutTeam"></p>
+          <div id="teamRolesWrap" class="flex flex-wrap gap-1.5 mt-auto"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Product Catalog Section -->
+  <section id="products" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Surface Coating Products Range</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-1">Technical Product Catalog</h2>
+          <p class="text-sm text-slate-600 mt-1">All 14 product categories with exact mixing ratios (R:H by weight) and coverage metrics.</p>
+        </div>
+        <div class="w-full md:w-80 relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="productSearch" type="text" placeholder="Search code, hardener, or description..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-cyanbrand focus:border-cyanbrand" />
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryPills" class="flex flex-wrap gap-2 mb-5"></div>
+
+      <!-- Count & Quick Hint -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-3">
+        <span id="productCountLabel" class="font-semibold text-navy">Showing 55 products</span>
+        <span>Click <strong>Estimate</strong> to calculate exact kg/kits &amp; R:H weight mix, or <strong>Quote</strong> to inquire.</span>
+      </div>
+
+      <!-- Product Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-navy text-white text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4 font-semibold">Sr.</th>
+                <th class="py-3.5 px-4 font-semibold">Product Name</th>
+                <th class="py-3.5 px-4 font-semibold">Hardener / Comp.</th>
+                <th class="py-3.5 px-4 font-semibold">Product Description</th>
+                <th class="py-3.5 px-4 font-semibold whitespace-nowrap">Ratio (R:H)</th>
+                <th class="py-3.5 px-4 font-semibold whitespace-nowrap">Coverage</th>
+                <th class="py-3.5 px-4 font-semibold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Material & R:H Mixing Ratio Estimator -->
+  <section id="calculator" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Precision Technical Tool</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1 mb-3">Material &amp; R:H Mixing Ratio Estimator</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6">
+            Calculate exact material quantities and Resin-to-Hardener (R:H) weight splits directly from Chemtech's published brochure coverage rates.
+          </p>
+
+          <div class="space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <div>
+              <label for="calcProduct" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Select Chemtech Product</label>
+              <select id="calcProduct" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-navy focus:outline-none focus:ring-2 focus:ring-cyanbrand"></select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label id="calcAmountLabel" for="calcAmount" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Surface Area</label>
+                <input id="calcAmount" type="number" min="1" step="any" value="250" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-cyanbrand" />
+              </div>
+              <div>
+                <label for="calcUnit" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Unit</label>
+                <select id="calcUnit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-navy focus:outline-none focus:ring-2 focus:ring-cyanbrand">
+                  <option value="m2">Square Meters (m²)</option>
+                  <option value="sqft">Square Feet (sq. ft.)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="calcCoats" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Coats / Layers</label>
+                <select id="calcCoats" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-navy focus:outline-none focus:ring-2 focus:ring-cyanbrand">
+                  <option value="1">1 Coat (Standard)</option>
+                  <option value="2">2 Coats</option>
+                  <option value="3">3 Coats</option>
+                </select>
+              </div>
+              <div>
+                <label for="calcWastage" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Wastage Allowance</label>
+                <select id="calcWastage" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-navy focus:outline-none focus:ring-2 focus:ring-cyanbrand">
+                  <option value="0">0% (Exact Net)</option>
+                  <option value="5" selected>5% (Recommended)</option>
+                  <option value="10">10% (Porous Surface)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Result Panel -->
+        <div class="lg:col-span-7 bg-navy text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+          <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-white/15">
+            <div>
+              <div class="text-xs uppercase tracking-widest text-cyanbrand font-bold">Estimated Requirement</div>
+              <h3 id="calcResTitle" class="text-xl sm:text-2xl font-extrabold text-white mt-1">—</h3>
+              <p id="calcResDesc" class="text-xs sm:text-sm text-slate-300 mt-0.5">—</p>
+            </div>
+            <span id="calcResRatioBadge" class="px-3 py-1.5 rounded-xl bg-terracotta text-white text-xs font-bold tracking-wide">Ratio: —</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+            <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+              <div class="text-xs text-slate-300 uppercase tracking-wider">Total Material</div>
+              <div id="calcTotalQty" class="text-2xl sm:text-3xl font-extrabold text-cyanbrand mt-1">—</div>
+              <div id="calcCoverageNote" class="text-xs text-slate-300 mt-1">—</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+              <div class="text-xs text-slate-300 uppercase tracking-wider">Resin (Part R)</div>
+              <div id="calcResinQty" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">—</div>
+              <div id="calcResinPct" class="text-xs text-slate-300 mt-1">—</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
+              <div class="text-xs text-slate-300 uppercase tracking-wider">Hardener (Part H)</div>
+              <div id="calcHardenerQty" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">—</div>
+              <div id="calcHardenerPct" class="text-xs text-slate-300 mt-1">—</div>
+            </div>
+          </div>
+
+          <!-- Ratio Visual Bar -->
+          <div id="calcRatioBarWrap" class="mb-6">
+            <div class="flex justify-between text-xs text-slate-300 mb-1.5">
+              <span id="calcBarLeft">Resin</span>
+              <span id="calcBarRight">Hardener</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-white/15 overflow-hidden flex">
+              <div id="calcBarResin" class="bg-cyanbrand h-full transition-all duration-300" style="width: 66.7%"></div>
+              <div id="calcBarHardener" class="bg-terracotta h-full transition-all duration-300" style="width: 33.3%"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/15">
+            <p class="text-xs text-slate-300 max-w-md">
+              Actual consumption depends on concrete porosity, profile, and application thickness. Request a site inspection for exact turnkey pricing.
+            </p>
+            <button id="sendEstimateBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-navy font-bold text-sm hover:bg-cyanbrand hover:text-navy-dark transition">
+              <i data-lucide="send" class="w-4 h-4"></i> Send Estimate for Quote
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Surface Coating Services (All 11 Systems) -->
+  <section id="services" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Turnkey Application &amp; Systems</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-1">Surface Coating Services</h2>
+        <p class="text-sm text-slate-600 mt-1">Explore technical benefits, recommended industries, and step-by-step application methods across all 11 Chemtech coating systems.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Service Selector List -->
+        <div id="serviceTabs" class="lg:col-span-4 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 no-scrollbar"></div>
+
+        <!-- Active Service Technical Card -->
+        <div id="serviceDetailPanel" class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Technical System Architectures -->
+  <section id="architectures" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Engineered Multi-Layer Build-Up</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-1">Technical System Architectures</h2>
+          <p class="text-sm text-slate-600 mt-1">Select a system and click any layer to inspect its structural role and matching Chemtech products.</p>
+        </div>
+        <div id="archTabs" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200">
+        <div class="lg:col-span-6 flex justify-center">
+          <div id="archSvgContainer" class="w-full max-w-md"></div>
+        </div>
+        <div class="lg:col-span-6 space-y-3" id="archLayersList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before / After & Project Gallery -->
+  <section id="projects" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <!-- Before / After -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Floor Transformation</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1 mb-3">Before &amp; After Epoxy Application</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Drag the slider to see how Chemtech surface preparation, joint filling, primer, self-levelling underlay, and high-gloss topcoat transform worn industrial concrete into a dust-free, hygienic, chemical-resistant floor.
+          </p>
+          <div class="flex items-center gap-4 text-xs font-semibold text-navy">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Seamless &amp; Jointless</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Easy to Clean</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> High Wear Resistance</span>
+          </div>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="ba-container rounded-2xl shadow-lg border border-slate-200 aspect-[16/10] bg-slate-900">
+            <img src="Reso/before-epoxy.jpg" alt="Concrete floor before epoxy coating" class="w-full h-full object-cover" />
+            <div id="baAfterWrap" class="ba-after-wrap" style="clip-path: inset(0 0 0 50%);">
+              <img src="Reso/after-epoxy.jpg" alt="Finished floor after Chemtech epoxy coating" class="w-full h-full object-cover" />
+            </div>
+            <div id="baLine" class="ba-handle-line" style="left: 50%;"></div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold backdrop-blur-sm">BEFORE</span>
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-cyanbrand text-navy-dark text-xs font-bold">AFTER</span>
+            <input id="baRange" type="range" min="0" max="100" value="50" aria-label="Before and after comparison slider" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Gallery -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Completed Installations</span>
+          <h3 class="text-2xl font-extrabold text-navy mt-1">Project Portfolio</h3>
+        </div>
+        <div id="galleryFilters" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="gal-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-navy text-white">All Projects</button>
+          <button type="button" data-filter="industrial" class="gal-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Industrial Flooring</button>
+          <button type="button" data-filter="commercial" class="gal-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Commercial</button>
+          <button type="button" data-filter="waterproofing" class="gal-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Waterproofing</button>
+        </div>
+      </div>
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- Contact & Quote Section -->
+  <section id="contact" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Get In Touch</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mt-1">Request a Technical Quote</h2>
+            <p class="text-sm text-slate-600 mt-2">
+              Share your substrate condition, approximate area, and industry requirements. Our engineering and application team will recommend the right coating system.
+            </p>
+          </div>
+
+          <div class="space-y-4 bg-slate-50 rounded-2xl p-6 border border-slate-200 text-sm">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-navy/10 text-navy flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="map-pin" class="w-4 h-4"></i></div>
+              <div>
+                <div class="font-bold text-navy">Registered Office &amp; Facility</div>
+                <p class="text-slate-600 mt-0.5">S. No. 181/1, Near MSEB Office, Village-Ware, Taluka Karjat, Dist. Raigad – 410101, Maharashtra, India.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-navy/10 text-navy flex items-center justify-center shrink-0"><i data-lucide="phone" class="w-4 h-4"></i></div>
+              <div>
+                <div class="font-bold text-navy">Phone / WhatsApp</div>
+                <a href="tel:+919834094310" class="text-cyanbrand-dark font-semibold hover:underline">+91 9834094310</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-navy/10 text-navy flex items-center justify-center shrink-0"><i data-lucide="mail" class="w-4 h-4"></i></div>
+              <div>
+                <div class="font-bold text-navy">Email</div>
+                <a href="mailto:chemtechcoating@gmail.com" class="text-cyanbrand-dark font-semibold hover:underline">chemtechcoating@gmail.com</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-navy/10 text-navy flex items-center justify-center shrink-0"><i data-lucide="globe" class="w-4 h-4"></i></div>
+              <div>
+                <div class="font-bold text-navy">Website</div>
+                <a href="https://www.chemtechcoating.in" target="_blank" rel="noopener noreferrer" class="text-cyanbrand-dark font-semibold hover:underline">www.chemtechcoating.in</a>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://wa.me/919834094310?text=Hello%20Chemtech%20Coating%20Solutions%2C%20I%20would%20like%20to%20request%20a%20quote%20for%20surface%20coating." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Chat Directly on WhatsApp
+          </a>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="quoteForm" class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="qName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Name *</label>
+                <input id="qName" name="name" type="text" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-cyanbrand" />
+              </div>
+              <div>
+                <label for="qPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Phone Number *</label>
+                <input id="qPhone" name="phone" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-cyanbrand" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="qEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address *</label>
+                <input id="qEmail" name="email" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-cyanbrand" />
+              </div>
+              <div>
+                <label for="qInterest" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Product / Service System</label>
+                <input id="qInterest" name="service" type="text" placeholder="e.g., Epoxy Flooring, CER 557, Waterproofing" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-cyanbrand" />
+              </div>
+            </div>
+            <div>
+              <label for="qMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Project Details (Area, Industry, Location) *</label>
+              <textarea id="qMessage" name="message" rows="4" required placeholder="Describe your floor area, substrate condition, or product requirement..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-cyanbrand"></textarea>
+            </div>
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm shadow-md transition">
+              <i data-lucide="send" class="w-4 h-4"></i> Submit Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy-dark text-slate-300 py-12 px-4 sm:px-6 border-t border-white/10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+      <div>
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-9 h-9 rounded-lg bg-white p-1.5 flex items-center justify-center">
+            <img src="Reso/portfolio/logo.svg" alt="Chemtech Logo" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <div class="font-heading font-extrabold text-white text-sm">CHEMTECH COATING SOLUTIONS</div>
+            <div class="text-[11px] text-cyanbrand">Where Durability Meets Precision.</div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Manufacturer &amp; Service Provider of Surface Coating Solutions. Tested and approved by CFTRI, CSIR, and VJTI.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-heading font-bold text-white text-sm mb-3">Quick Navigation</h4>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <a href="#about" class="hover:text-cyanbrand transition">About Us</a>
+          <a href="#products" class="hover:text-cyanbrand transition">Product Catalog</a>
+          <a href="#calculator" class="hover:text-cyanbrand transition">Material Estimator</a>
+          <a href="#services" class="hover:text-cyanbrand transition">Coating Services</a>
+          <a href="#architectures" class="hover:text-cyanbrand transition">System Architectures</a>
+          <a href="#contact" class="hover:text-cyanbrand transition">Contact &amp; Quote</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-heading font-bold text-white text-sm mb-3">Contact</h4>
+        <p class="text-xs text-slate-400 leading-relaxed mb-2">
+          S. No. 181/1, Near MSEB Office, Village-Ware, Taluka Karjat, Dist. Raigad – 410101, Maharashtra, India.
+        </p>
+        <p class="text-xs text-slate-300">+91 9834094310 &nbsp;|&nbsp; chemtechcoating@gmail.com</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <span>© 2026 Chemtech Coating Solutions. All rights reserved.</span>
+      <span>www.chemtechcoating.in</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200">
+        <div>
+          <h4 id="lbTitle" class="font-bold text-navy text-sm sm:text-base"></h4>
+          <span id="lbTag" class="text-xs text-terracotta font-semibold"></span>
+        </div>
+        <button id="lbClose" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600" aria-label="Close preview">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="bg-slate-900 max-h-[70vh] flex items-center justify-center overflow-hidden">
+        <img id="lbImg" src="" alt="" class="max-h-[70vh] w-auto object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy text-white px-4 py-3 rounded-xl shadow-xl border border-cyanbrand/40 text-sm flex items-center gap-2.5">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-cyanbrand shrink-0"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script>
+    const SITE_DATA = {"company": {"name": "Chemtech Coating Solutions", "tagline": "Where Durability Meets Precision.", "businessType": "Manufacturer & Service Provider of Surface Coating Solutions", "website": "https://www.chemtechcoating.in", "websiteDisplay": "www.chemtechcoating.in", "email": "chemtechcoating@gmail.com", "phone": "+91 9834094310", "phoneHref": "tel:+919834094310", "whatsappHref": "https://wa.me/919834094310", "address": "S. No. 181/1, Near MSEB Office, Village-Ware, Taluka Karjat, Dist. Raigad – 410101, Maharashtra, India.", "approvals": ["CFTRI", "CSIR", "VJTI"]}, "coreOfferings": [{"title": "Epoxy / PU / EPU Flooring", "icon": "layers", "serviceId": "epoxy-flooring", "desc": "Commercial-grade seamless industrial & hygienic flooring systems."}, {"title": "Granular Decorative Multicolour Flooring", "icon": "sparkles", "serviceId": "granular-flooring", "desc": "Slip-resistant 3-component Chemoxy HPF-2500 decorative topping."}, {"title": "Metallic & 3D Flooring", "icon": "gem", "serviceId": "3d-metallic", "desc": "High-gloss Chemoxy 3D Super & artistic METDECO 1000 finishes."}, {"title": "Chemical / Corrosion Resistance Coating", "icon": "shield-alert", "serviceId": "chemical-resistance", "desc": "Novolac epoxy, zinc-rich, glass-flake & CRC 500 protection."}, {"title": "Repair Mortar", "icon": "wrench", "serviceId": "repair-mortar", "desc": "Non-shrinking Epocrete, Chemocrackfill & structural Chemocrackseal."}, {"title": "Car Deck Flooring", "icon": "car", "serviceId": "car-deck", "desc": "Four-coat anti-skid polyurethane parking deck & ramp systems."}, {"title": "Interior / Exterior Paints", "icon": "paint-roller", "serviceId": "pu-acrylic-paint", "desc": "Low-VOC, UV- & fungal-resistant PU acrylic wall coatings."}, {"title": "Waterproofing", "icon": "droplets", "serviceId": "waterproofing", "desc": "Chemoxy PROOF 2K (Epoxy/PU) for terraces, walls, tanks & pools."}], "about": {"profile": "Chemtech Coating Solutions has the primary goal of providing true, commercial-grade, high-performance epoxy floor coating systems. Chemtech is committed to fulfilling customer needs by manufacturing state-of-the-art products in the fields of Epoxy & Polyurethane flooring, PU wall coating, and high-end epoxy structural coating. Sourced from trusted vendors, these products are extensively used in different construction projects, industries, commercial complexes, etc. All our products are an epitome of quality and effectiveness.", "mission": "Our company mission is to understand customer needs and provide true, commercial-grade floor coating systems to deliver durable, professional-quality floor coatings at a fraction of the cost. Our goal is to provide proper solutions with unerring quality and cost competency by adopting complete honesty and dignity in all our dealings.", "team": "We possess a sincere and dedicated team of professionals who play a vital role in the growth of our organization. Our team consists of trained members capable of understanding diverse client requirements effectively. We have procurement agents, applicators, quality controllers, warehouse & packaging personnel, and sales & marketing personnel. Our professionals work in close coordination with each other to attain 100% client satisfaction. With their vast domain knowledge and experience, we offer appropriate products to our customers and undertake and accomplish waterproofing, wall coating, and flooring works with utmost perfection.", "teamRoles": ["Procurement Agents", "Trained Applicators", "Quality Controllers", "Warehouse & Packaging Personnel", "Sales & Marketing Personnel"]}, "categories": [{"id": "primers", "name": "Primers"}, {"id": "underlay-basecoats", "name": "Epoxy Self-Levelling Underlay Basecoats"}, {"id": "repair-mortars", "name": "Repair Mortars"}, {"id": "self-levelling-topcoats", "name": "Epoxy / EPU / PU Self-Levelling Topcoats"}, {"id": "multicolour-granular", "name": "Multicolour Decorative Granular Floor Coating"}, {"id": "3d-metallic", "name": "3D and Metallic Floor Coatings"}, {"id": "chemical-resistant", "name": "Chemical Resistant Paints and Coatings"}, {"id": "car-deck", "name": "Car Deck Parking Anti-Skid Floor Coating"}, {"id": "lining-paint", "name": "Yellow / White Lining Paint"}, {"id": "coving-material", "name": "Coving Material"}, {"id": "pigments", "name": "Pigments"}, {"id": "aggregates", "name": "Aggregates"}, {"id": "anti-corrosion", "name": "Anti-Corrosion & Protective Coating Paints"}, {"id": "waterproofing", "name": "Chemical Waterproofing Products"}], "products": [{"sr": 1, "cat": "primers", "name": "CER 557", "hardener": "CEH 720", "desc": "Solvent-less Epoxy Primer", "ratio": "2:1", "coverage": "8 m²/kg", "covVal": 8.0, "covUnit": "m2_kg"}, {"sr": 2, "cat": "primers", "name": "CER 552", "hardener": "CEH 740", "desc": "Solvent-free Epoxy Primer", "ratio": "2:1", "coverage": "6 m²/kg", "covVal": 6.0, "covUnit": "m2_kg"}, {"sr": 3, "cat": "primers", "name": "CER 552", "hardener": "CEH 720F", "desc": "Solvent-less Epoxy Primer", "ratio": "1:1", "coverage": "6 m²/kg", "covVal": 6.0, "covUnit": "m2_kg"}, {"sr": 4, "cat": "primers", "name": "CER 557", "hardener": "CEH 740F", "desc": "Solvent-less Epoxy Primer", "ratio": "1:1", "coverage": "6 m²/kg", "covVal": 6.0, "covUnit": "m2_kg"}, {"sr": 5, "cat": "primers", "name": "CER 552", "hardener": "CEH 7969", "desc": "Moisture & Oil Barrier Epoxy Primer", "ratio": "1:6", "coverage": "4 m²/kg", "covVal": 4.0, "covUnit": "m2_kg"}, {"sr": 6, "cat": "underlay-basecoats", "name": "Component A", "hardener": "Component B", "desc": "Mortar/Screed - Heavy Duty Floor (3mm thickness)", "ratio": "2:1", "coverage": "6.3 m²/kg", "covVal": 6.3, "covUnit": "m2_kg"}, {"sr": 7, "cat": "underlay-basecoats", "name": "Component A", "hardener": "Component B", "desc": "Self-Levelling Underlay (2mm thickness)", "ratio": "2:1", "coverage": "3 m²/kg", "covVal": 3.0, "covUnit": "m2_kg"}, {"sr": 8, "cat": "underlay-basecoats", "name": "Component A", "hardener": "Component B", "desc": "Moisture & Oil Tolerant Underlay (2mm thickness)", "ratio": "1:1", "coverage": "3 m²/kg", "covVal": 3.0, "covUnit": "m2_kg"}, {"sr": 9, "cat": "repair-mortars", "name": "CHEMTECH FILL", "hardener": "—", "desc": "Crackfill Material", "ratio": "Kit", "coverage": "—", "covVal": null, "covUnit": null}, {"sr": 10, "cat": "repair-mortars", "name": "CHEMTECH SEAL", "hardener": "—", "desc": "Crackseal Material", "ratio": "Kit", "coverage": "—", "covVal": null, "covUnit": null}, {"sr": 11, "cat": "repair-mortars", "name": "CHEMTECH EPOCRETE", "hardener": "—", "desc": "Epoxy Mortar Floor Repair", "ratio": "Kit", "coverage": "—", "covVal": null, "covUnit": null}, {"sr": 12, "cat": "self-levelling-topcoats", "name": "CER 559", "hardener": "CEH 7050", "desc": "For High Gloss & Mechanical Strength", "ratio": "Pre-Weighed Kit", "coverage": "6 m² per Kit", "covVal": 6.0, "covUnit": "m2_kit"}, {"sr": 13, "cat": "self-levelling-topcoats", "name": "CER 559", "hardener": "CEH 7618", "desc": "For High Chemical Resistance & Mechanical Strength", "ratio": "Pre-Weighed Kit", "coverage": "3.5 m² per Kit", "covVal": 3.5, "covUnit": "m2_kit"}, {"sr": 14, "cat": "self-levelling-topcoats", "name": "CER 559", "hardener": "CEH 7963", "desc": "For High Chemical Resistance & Mechanical Strength", "ratio": "Pre-Weighed Kit", "coverage": "32 m² per Kit", "covVal": 32.0, "covUnit": "m2_kit"}, {"sr": 15, "cat": "self-levelling-topcoats", "name": "CER 559", "hardener": "CEH 720", "desc": "For Mechanical Strength", "ratio": "Pre-Weighed Kit", "coverage": "7.6 m² per Kit", "covVal": 7.6, "covUnit": "m2_kit"}, {"sr": 16, "cat": "multicolour-granular", "name": "Chemtech MDG Primer", "hardener": "—", "desc": "High Performance Epoxy Primer", "ratio": "2:1", "coverage": "5 m²/kg", "covVal": 5.0, "covUnit": "m2_kg"}, {"sr": 17, "cat": "multicolour-granular", "name": "Chemtech MDG Topcoat", "hardener": "—", "desc": "Decorative Multi Colour Granular Topcoat (2.5mm thick)", "ratio": "Pre-Weighed Kit", "coverage": "4 m² per Kit", "covVal": 4.0, "covUnit": "m2_kit"}, {"sr": 18, "cat": "3d-metallic", "name": "CHEMOXY 3D SUPER", "hardener": "—", "desc": "3D Clear Topcoat", "ratio": "Pre-Weighed Kit", "coverage": "9 m² per Kit", "covVal": 9.0, "covUnit": "m2_kit"}, {"sr": 19, "cat": "3d-metallic", "name": "CHEMOXY METDECO", "hardener": "—", "desc": "Decorative Metallic Flooring (1mm thick)", "ratio": "Pre-Weighed Kit", "coverage": "6 m² per Kit", "covVal": 6.0, "covUnit": "m2_kit"}, {"sr": 20, "cat": "chemical-resistant", "name": "CHEMOXY CRC 500", "hardener": "—", "desc": "Chemical Resistant Coating (500 microns thick)", "ratio": "2.5:1.5", "coverage": "2 m²/kg", "covVal": 2.0, "covUnit": "m2_kg"}, {"sr": 21, "cat": "car-deck", "name": "CHEMOGUARD PRIME", "hardener": "—", "desc": "Primer", "ratio": "2:1", "coverage": "5 m²/kg", "covVal": 5.0, "covUnit": "m2_kg"}, {"sr": 22, "cat": "car-deck", "name": "CHEMOGUARD BC", "hardener": "—", "desc": "Liquid Underlay", "ratio": "2:1", "coverage": "5 m²/kg", "covVal": 5.0, "covUnit": "m2_kg"}, {"sr": 23, "cat": "car-deck", "name": "CHEMOGUARD FLEX", "hardener": "—", "desc": "Flexible Epoxy Roll-On Coating (1mm thick)", "ratio": "Pre-Weighed Kit", "coverage": "7.5 m² per Kit", "covVal": 7.5, "covUnit": "m2_kit"}, {"sr": 24, "cat": "car-deck", "name": "CHEMOXY DECK GUARD 500", "hardener": "—", "desc": "Epoxy Roll-On Topcoat (500 microns thick)", "ratio": "2:1", "coverage": "5 m²/kg", "covVal": 5.0, "covUnit": "m2_kg"}, {"sr": 25, "cat": "car-deck", "name": "CHEMOXY DECK GUARD 500 (PU)", "hardener": "—", "desc": "PU Roll-On Topcoat (500 microns thick)", "ratio": "3:1", "coverage": "3 m²/kg", "covVal": 3.0, "covUnit": "m2_kg"}, {"sr": 26, "cat": "car-deck", "name": "Anti Slip Grains SRP (Parking Area)", "hardener": "—", "desc": "Sand Broadcasting / Sprinkling Anti-Skid Material", "ratio": "—", "coverage": "—", "covVal": null, "covUnit": null}, {"sr": 27, "cat": "car-deck", "name": "Anti Slip Grains (Drive Way)", "hardener": "—", "desc": "Sand Broadcasting / Sprinkling Anti-Skid Material", "ratio": "—", "coverage": "—", "covVal": null, "covUnit": null}, {"sr": 28, "cat": "car-deck", "name": "Anti Slip Grains (Ramp)", "hardener": "—", "desc": "Sand Broadcasting / Sprinkling Anti-Skid Material", "ratio": "—", "coverage": "—", "covVal": null, "covUnit": null}, {"sr": 29, "cat": "lining-paint", "name": "CHEMOXY YELLOW", "hardener": "—", "desc": "PU Yellow Lining Paint (4 inches wide, 2 Coat)", "ratio": "3:1", "coverage": "35 meters/kg", "covVal": 35.0, "covUnit": "m_kg"}, {"sr": 30, "cat": "lining-paint", "name": "CHEMOXY WHITE", "hardener": "—", "desc": "PU White Lining Paint (4 inches wide, 2 Coat)", "ratio": "3:1", "coverage": "35 meters/kg", "covVal": 35.0, "covUnit": "m_kg"}, {"sr": 31, "cat": "lining-paint", "name": "CHEMOXY YELLOW (V)", "hardener": "—", "desc": "Epoxy Yellow Lining Paint (4 inches wide, 2 Coat)", "ratio": "2:1", "coverage": "46 meters/kg", "covVal": 46.0, "covUnit": "m_kg"}, {"sr": 32, "cat": "lining-paint", "name": "CHEMOXY WHITE (V)", "hardener": "—", "desc": "Epoxy White Lining Paint (4 inches wide, 2 Coat)", "ratio": "2:1", "coverage": "46 meters/kg", "covVal": 46.0, "covUnit": "m_kg"}, {"sr": 33, "cat": "coving-material", "name": "CHEMOXY 20 SF", "hardener": "—", "desc": "Sand Coving & Layering 3\"×3\" (Aggregate Sold Separately)", "ratio": "2:1", "coverage": "3.5 meters/kg", "covVal": 3.5, "covUnit": "m_kg"}, {"sr": 34, "cat": "coving-material", "name": "CHEMOCOVE 25", "hardener": "—", "desc": "Covefinish to Clean Coving and Smooth Finishing", "ratio": "1K", "coverage": "—", "covVal": null, "covUnit": null}, {"sr": 35, "cat": "coving-material", "name": "CHEMOXY 22", "hardener": "—", "desc": "Epoxy Coving Paint (3\"×3\" wide, 2 Coat)", "ratio": "2:1", "coverage": "35 meters/kg", "covVal": 35.0, "covUnit": "m_kg"}, {"sr": 36, "cat": "coving-material", "name": "CHEMOXY 23", "hardener": "—", "desc": "PU Coving Paint (3\"×3\" wide, 2 Coat)", "ratio": "3:1", "coverage": "35 meters/kg", "covVal": 35.0, "covUnit": "m_kg"}, {"sr": 37, "cat": "pigments", "name": "EPOXY PIGMENT", "hardener": "—", "desc": "Color Pigment for Epoxy Systems", "ratio": "1K", "coverage": "—", "covVal": null, "covUnit": null}, {"sr": 38, "cat": "pigments", "name": "PU & EPU PIGMENT", "hardener": "—", "desc": "Color Pigment for PU & EPU Systems", "ratio": "1K", "coverage": "—", "covVal": null, "covUnit": null}, {"sr": 39, "cat": "aggregates", "name": "FINE TALC POWDER", "hardener": "—", "desc": "Talc Powder", "ratio": "—", "coverage": "—", "covVal": null, "covUnit": null}, {"sr": 40, "cat": "aggregates", "name": "SQ FINE POWDER", "hardener": "—", "desc": "Quartz Sand", "ratio": "—", "coverage": "—", "covVal": null, "covUnit": null}, {"sr": 41, "cat": "aggregates", "name": "SQ SAND 100", "hardener": "—", "desc": "Quartz Sand", "ratio": "—", "coverage": "—", "covVal": null, "covUnit": null}, {"sr": 42, "cat": "aggregates", "name": "SQ SAND 50150", "hardener": "—", "desc": "Quartz Sand", "ratio": "—", "coverage": "—", "covVal": null, "covUnit": null}, {"sr": 43, "cat": "aggregates", "name": "SQ SAND 1632", "hardener": "—", "desc": "Quartz Sand", "ratio": "—", "coverage": "—", "covVal": null, "covUnit": null}, {"sr": 44, "cat": "aggregates", "name": "SQ SAND 3080", "hardener": "—", "desc": "Quartz Sand", "ratio": "—", "coverage": "—", "covVal": null, "covUnit": null}, {"sr": 57, "cat": "anti-corrosion", "name": "CHEMOXY ZINC PRIMER", "hardener": "—", "desc": "Zinc Rich Epoxy Primer", "ratio": "3:1", "coverage": "3.5 m²/kg", "covVal": 3.5, "covUnit": "m2_kg"}, {"sr": 58, "cat": "anti-corrosion", "name": "CHEMOXY RO 60", "hardener": "—", "desc": "Red Oxide Paint", "ratio": "2:1", "coverage": "3.5 m²/kg", "covVal": 3.5, "covUnit": "m2_kg"}, {"sr": 59, "cat": "anti-corrosion", "name": "CHEMOXY MIO", "hardener": "—", "desc": "Iron Oxide Paint", "ratio": "2:1", "coverage": "3.5 m²/kg", "covVal": 3.5, "covUnit": "m2_kg"}, {"sr": 60, "cat": "anti-corrosion", "name": "CHEMOXY GLASS FLAKES", "hardener": "—", "desc": "Glass Flakes PU Paint", "ratio": "3:1", "coverage": "3 m²/kg", "covVal": 3.0, "covUnit": "m2_kg"}, {"sr": 61, "cat": "anti-corrosion", "name": "CHEMOXY COALTAR", "hardener": "—", "desc": "Coaltar Paint Material", "ratio": "3:1", "coverage": "3 m²/kg", "covVal": 3.0, "covUnit": "m2_kg"}, {"sr": 62, "cat": "anti-corrosion", "name": "CHEMOXY CRC 70", "hardener": "—", "desc": "Chemical Resistance Coating", "ratio": "2.5:1.5", "coverage": "2 m²/kg", "covVal": 2.0, "covUnit": "m2_kg"}, {"sr": 63, "cat": "anti-corrosion", "name": "CHEMOXY 555 G", "hardener": "—", "desc": "PU Anti-Corrosion Coating (Gloss)", "ratio": "3:1", "coverage": "3.5 m²/kg", "covVal": 3.5, "covUnit": "m2_kg"}, {"sr": 64, "cat": "anti-corrosion", "name": "CHEMOXY 555 M", "hardener": "—", "desc": "PU Anti-Corrosion Coating (Matt)", "ratio": "3:1", "coverage": "3.5 m²/kg", "covVal": 3.5, "covUnit": "m2_kg"}, {"sr": 65, "cat": "waterproofing", "name": "CHEMOXY PROOF 2K (Epoxy)", "hardener": "—", "desc": "Epoxy Waterproofing Material (2 Coat)", "ratio": "1.5:1", "coverage": "2.5 m²/kg", "covVal": 2.5, "covUnit": "m2_kg"}, {"sr": 66, "cat": "waterproofing", "name": "CHEMOXY PROOF 2K (PU)", "hardener": "—", "desc": "PU Waterproofing Material (2 Coat)", "ratio": "3:1", "coverage": "3.5 m²/kg", "covVal": 3.5, "covUnit": "m2_kg"}, {"sr": 67, "cat": "waterproofing", "name": "CHEMOGUARD HEAT REFLECTOR", "hardener": "—", "desc": "Heat Reflection Material (Roof Cooling)", "ratio": "1K", "coverage": "5 m² per liter", "covVal": 5.0, "covUnit": "m2_l"}], "services": [{"id": "epoxy-flooring", "title": "Epoxy Floor Coating Services", "shortTitle": "Epoxy Flooring", "badge": "Hygienic & Dust-Free", "description": "Chemoxy (Epoxy) HG is recommended where extremely hygienic, abrasion-resistant, chemical-resistant, and dust-free environments are required.", "benefits": ["Hygienic: Provides jointless flooring making it dust-free & easy to clean.", "Chemical Resistance: Excellent chemical resistance to most chemicals.", "Wear Resistance: Tough surface to withstand foot & light vehicular traffic.", "Good abrasion resistance & good UV stability."], "recommendedFor": ["Pharmaceutical Industries", "Electronic Assembly Areas", "Clean Rooms", "Food Processing Industries"], "applicationMethod": ["Surface preparation by removing dust, oil, grease, unwanted cement, etc.", "Filling of control joints, holes, and uneven surfaces.", "Applying Chemoxy Primer and letting it cure for 8 hrs.", "Application of Chemoxy UL (Self-Levelling Screed).", "Applying Chemoxy SL as per recommended thickness and letting it cure."]}, {"id": "pu-concrete", "title": "PU Concrete Floor Coating Services", "shortTitle": "PU Concrete Flooring", "badge": "-40°C to 130°C • DIN 51130", "description": "Heavy-duty polyurethane concrete flooring engineered for extreme thermal shock, chemical exposure, and rapid plant conversions.", "benefits": ["Short curing time makes it ideal for quick conversions.", "Chemical-resistant.", "Impact-resistant, shockproof, and resists scratches, abrasion, and holes.", "High temperature resistance from -40°C to 130°C.", "Easy to clean and disinfect.", "Non-slip and compliant with standards such as DIN 51130 or BGR 181."], "recommendedFor": ["Chemical industrial equipment areas", "Pharmaceutical industry", "Research, practices, and laboratories", "Foodstuffs industry (butchery, bakery, wine press, brewery, cheese, and dairy)", "Engineering firms"], "applicationMethod": ["Surface preparation by removing dust, oil, grease, unwanted cement, etc.", "Filling control joints, holes, and uneven surfaces.", "Applying Chemoxy Primer and letting it cure.", "Applying scratch coat (usually Chemocrete 1000 Scratch Coat).", "Application of Chemocrete TC Topcoat."]}, {"id": "granular-flooring", "title": "Decorative Multi-Colour Granular Flooring", "shortTitle": "Granular Decorative", "badge": "Chemoxy HPF-2500", "description": "Chemoxy HPF-2500 is a 100% solid, solvent-free, three-component self-levelling floor topping consisting of pure liquid epoxy resins and specially graded aggregates cured with a modified cyclo-aliphatic amine curing agent. Supplied in pre-weighed packs, ready to mix and use, providing a hard-wearing, chemical-resistant, impervious, and easy-to-clean seamless floor.", "benefits": ["Dense, slip-resistant textured finish that is easy to clean and maintain.", "Good physical & chemical characteristics; no harmful odours.", "Impact resistance & Glossy finish.", "Abrasion resistance & UV resistance."], "recommendedFor": ["Commercial Complexes & Showrooms", "Industrial Walkways & Corridors", "Institutional & Public Buildings", "High-Traffic Decorative Spaces"], "applicationMethod": ["Surface preparation (removing dust, oil, grease, unwanted cement, etc.).", "Filling control joints, holes, and uneven surfaces.", "Applying Chemoxy HPF Primer and letting it cure.", "Applying Chemoxy HPF Topcoat and letting it cure."]}, {"id": "3d-metallic", "title": "3D and Metallic Floor Coating Services", "shortTitle": "3D & Metallic Flooring", "badge": "3D Super & METDECO 1000", "description": "Artistic, high-build seamless flooring systems combining crystal-clear 3D encapsulation with luminous metallic pigment effects.", "benefits": ["3D Flooring (Chemoxy 3D Super): 100% solids clear binder, non-toxic, totally clear after drying with high gloss and good water, oil, acid, and chemical resistance, plus excellent waterproofing.", "Suitable for concrete, stone, wood, ceramics, and laminated sheets for transparent and coloured applications.", "Metallic Flooring (Chemoxy METDECO 1000): Highly decorative, high-build resin coating system with a bright metallic finish creating one-of-a-kind artistic floors.", "Finished with a clear urethane, polyaspartic, or epoxy sealer for excellent wear and abrasion resistance."], "recommendedFor": ["Residential Interiors", "Offices & Corporate Lobbies", "Hospitality & Retail", "Schools & Commercial Areas", "Lobbies, Corridors & Light Industrial"], "applicationMethod": ["Prepare substrate (concrete, stone, wood, ceramic, or laminate) free of dust and grease.", "Apply suitable epoxy primer and base/design layer.", "Pour and level Chemoxy 3D Super clear binder or install Chemoxy METDECO 1000 metallic resin coat.", "Finish with a clear urethane, polyaspartic, or epoxy protective sealer for wear and abrasion resistance."]}, {"id": "car-deck", "title": "Car Deck Park Anti-Skid Floor Coating System", "shortTitle": "Car Deck Anti-Skid", "badge": "4-Coat PU System", "description": "A four-coat Polyurethane system providing a world-class parking deck system with excellent abrasion resistance, noise reduction, anti-skid properties, and elastomeric concrete protection.", "benefits": ["Excellent abrasion resistance, noise reduction, anti-skid safety, and elastomeric concrete protection.", "Enhances appearance and functionality of parking deck areas.", "Seamless and easily cleaned to maintain high standards of hygiene.", "Extends floor life and reduces long-term maintenance costs."], "recommendedFor": ["Multi-Level Parking Decks", "Basement Parking Bays & Driveways", "Vehicle Ramps & Turning Zones", "Commercial & Residential Complexes"], "applicationMethod": ["Surface preparation (removing dust, oil, grease, unwanted cement, etc.).", "Filling control joints, holes, and uneven surfaces.", "Application of Chemoguard Prime.", "Apply Chemoguard BC Liquid Underlay.", "For better shock absorption, apply Chemoguard Flex.", "Apply Epoxy/PU Roller Coating with sand broadcasting on it."]}, {"id": "chemical-resistance", "title": "Chemical Resistance Floor Coating", "shortTitle": "Chemical Resistance", "badge": "Novolac Epoxy • 57% Solids", "description": "A high-performance two-component system with very low VOC and 57% volume solids. Includes Novolac Epoxy for extreme corrosion protection on concrete and steel.", "benefits": ["Very high gloss, high resistance to UV and chemical attacks, and low maintenance cost.", "Hard-wearing durability and abrasion resistance; independently tested for food and drink production environments.", "Novolac Epoxy provides extreme chemical resistance for concrete and steel in corrosive zones.", "Commonly used as a seal coat for Epoxy Mortar Systems."], "recommendedFor": ["Chemical Plants & Pulp Mills", "Secondary Containment Areas", "Water & Waste Treatment Facilities", "Gas & Electric Utilities", "Food & Drink Production Environments"], "applicationMethod": ["Wait overnight for basecoat to cure efficiently.", "Mix Part A and Part B thoroughly and continue mixing throughout application.", "Roll one even coat of Chemoxy CRC / Novolac Sealer coat across the entire surface to be coated."]}, {"id": "epu-flooring", "title": "EPU (Epoxy Polyurethane) Floor Coating", "shortTitle": "EPU Flooring", "badge": "Oil-Tolerant Heavy Duty", "description": "Heavy-duty Epoxy Polyurethane-based screed engineered with high flexural & compressive strengths and tolerance for oil-contaminated surfaces.", "benefits": ["Heavy-duty Epoxy Polyurethane-based screed with self-levelling property.", "Tolerates oil contamination—specifically recommended on oil-contaminated surfaces.", "High mechanical, flexural, and compressive strengths."], "recommendedFor": ["Engineering Units", "Garages & Service Bays", "Manufacturing Units", "Warehouses requiring tolerance to oil contamination"], "applicationMethod": ["Surface preparation (removing dust, oil, grease, unwanted cement, etc.).", "Filling control joints, holes, and uneven surfaces.", "Applying Chemoxy Primer (cure for 8 hrs).", "Application of Chemoxy UL (Self-Levelling Screed).", "Applying Chemoxen SL as per recommended thickness and letting it cure."]}, {"id": "pu-roller", "title": "PU Roller Coating", "shortTitle": "PU Roller Coating", "badge": "Economic & Low Odour", "description": "Cost-effective, low-odour polyurethane roller-applied coating offering flexible system build-up and strong wear & chemical resistance.", "benefits": ["Economic compared to other self-levelling surface coating solutions.", "Good wear, abrasion, and chemical resistance; easy cleaning; available in colours.", "Easy to apply with no restrictions compared to standard epoxy.", "Flexibility in system build-up for individual requirements with very low odour."], "recommendedFor": ["Industrial & Commercial Floors", "Warehouses & Storage Zones", "Light Manufacturing & Logistics Facilities"], "applicationMethod": ["Surface preparation (removing dust, oil, grease, unwanted cement, etc.).", "Filling control joints, holes, and uneven surfaces.", "Applying Chemoxy Primer (cure for 8 hrs).", "Application of Chemoxy UL (Self-Levelling Screed).", "Applying Chemoxy RCI / RCE as per recommended thickness and letting it cure."]}, {"id": "pu-acrylic-paint", "title": "PU Acrylic Single Component Paint (Exterior / Interior)", "shortTitle": "Interior & Exterior Paints", "badge": "CFTRI • CSIR • VJTI Approved", "description": "Low-VOC exterior and interior PU Acrylic single-component coatings tested and approved by CFTRI, CSIR, and VJTI.", "benefits": ["Exterior (Chemoguard / Chemoxy Exterior): Withstands varying weather, UV radiation, mildew, fading, water, and fungal growth; flexible to resist thermal cracking, peeling, and crumbling; includes anti-fungal/pesticide additives.", "Interior: Easy maintenance, washability, dampness prevention, stain-resistant (hides brush and roller marks), abrasion-resistant, low VOC, and resistant to physical damage.", "Quality Assurance: Tested and approved by CFTRI, CSIR, and VJTI."], "recommendedFor": ["Industrial & Commercial Building Exteriors", "Residential & Institutional Interiors", "Clean, Washable Hygienic Walls", "Weather-Exposed Facades"], "applicationMethod": ["Clean surface thoroughly to remove loose paint, dust, algae, and dampness.", "Repair wall cracks and prime masonry substrate as required.", "Apply Chemoguard / Chemoxy Exterior or Interior PU Acrylic coats evenly by brush or roller."]}, {"id": "waterproofing", "title": "Waterproofing (Terrace, Wall, Tank, Swimming Pool)", "shortTitle": "Waterproofing Systems", "badge": "Chemoxy PROOF 2K", "description": "Complete structural waterproofing using Chemoxy PROOF 2K (Epoxy) for internal/external masonry & immersion services, and Chemoxy PROOF 2K (PU) waterborne UV- & abrasion-resistant clear matt topcoat.", "benefits": ["Chemoxy PROOF 2K (Epoxy): Two-component water-based amine adduct cured epoxy for cement/concrete floors, walls, and glazed tiles; suited for internal/external and immersion services.", "Chemoxy PROOF 2K (PU): Waterborne, two-component, solvent-free PU topcoat curing to a uniform clear matt finish with low viscosity, very low emission, UV & abrasion resistance, and strong adhesion to non-porous substrates.", "Comprehensive 14-area coverage: Flat & low-pitched roofs, water tanks, unreachable areas, masonry water repellent, metal roofs, crystalline waterproof coating, decorative coating, flashing/copings & gutters, below-grade/submerged walls, concrete coating, treated wood protection, decks, doors & windows joint sealing, crack-bridging elastic protective coating."], "recommendedFor": ["Terraces, Flat & Low-Pitched Roofs, Metal Roofs", "Water Tanks & Swimming Pools (Immersion)", "Below-Grade / Submerged Walls & Decks", "Factories, Canteens, Electronics, Pharma, Hospitals, Offices & Institutions"], "applicationMethod": ["Clean masonry, concrete, or glazed tile substrates thoroughly and seal structural joints/cracks.", "Apply appropriate primer and two coats of Chemoxy PROOF 2K (Epoxy) for waterproofing protection.", "Apply Chemoxy PROOF 2K (PU) wear-resistant UV topcoat over elastic PU waterproofing systems where exposed to weather."]}, {"id": "repair-mortar", "title": "Repair Mortar Systems", "shortTitle": "Repair Mortars", "badge": "Epocrete • Fill • Seal", "description": "Complete structural concrete restoration line: Chemoxy Epocrete (3-component floor mortar), Chemocrackfill (shallow crack filler & bolt anchor), and Chemocrackseal (low-viscosity structural crack injection).", "benefits": ["Chemoxy Epocrete: Three-component, solvent-free epoxy aggregate system; non-shrinking, tough layer, excellent bonding to old and new concrete, RCC membranes, floor repairs, and tiles.", "Chemocrackfill: Two-component, 100% solids epoxy crack filler for shallow vertical/horizontal repairs and anchoring bolts during machinery installations.", "Chemocrackseal: Two-component, low-viscosity, 100% solids epoxy for structural crack injection—stops air/water leaks, secures railings/bolts/rebar, repairs foundation cracks, and sets injection ports."], "recommendedFor": ["Chemical & Heavy Industry Floors", "Ramps & Loading/Unloading Bays", "Paint Shops, Battery Rooms & Food Processing Plants", "Interior/Exterior Concrete Bridge Decks & Foundations"], "applicationMethod": ["Remove loose concrete, dust, oil, and laitance from cracks or damaged floor zones.", "Use Chemocrackseal for structural crack injection/port setting or Chemocrackfill for shallow vertical/horizontal crack filling & bolt anchoring.", "Apply three-component Chemoxy Epocrete mortar for heavy-duty floor & RCC membrane restoration and allow full cure."]}], "architectures": [{"id": "standard-floor", "title": "Standard Flooring Layer Structure", "summary": "Base Floor → Primer Coat → Mortar → Top Coat (500 micron / 1 mm / 2 mm)", "layers": [{"name": "Top Coat (Final Coat)", "spec": "500 micron / 1 mm / 2 mm", "color": "#00AEEF", "products": "CER 559 + CEH 7050 / 7618 / 7963 / 720 or Chemoxy SL", "role": "Provides seamless gloss, abrasion resistance, hygiene, and chemical protection."}, {"name": "Mortar / Screed Layer", "spec": "2 mm – 3 mm", "color": "#F59E0B", "products": "Component A + B Underlay / Chemoxy UL / Epocrete", "role": "Levels substrate irregularities and builds heavy-duty compressive & impact strength."}, {"name": "Primer Coat", "spec": "Penetrating Bond Coat", "color": "#10B981", "products": "CER 557 / CER 552 + CEH 720 / 740 / 7969", "role": "Seals concrete pores, blocks moisture/oil, and locks the system to the substrate."}, {"name": "Base Floor (Concrete Substrate)", "spec": "Prepared RCC / Concrete", "color": "#64748B", "products": "Cleaned, dust- & grease-free floor slab", "role": "Structural foundation prepared by grinding/shot-blasting and joint filling."}]}, {"id": "high-build", "title": "High-Build Epoxy System", "summary": "Substrate → Primer Coat → Aggregate Broadcast → Sealer Coat → Top Coat", "layers": [{"name": "Top Coat", "spec": "Final Wear & Chemical Shield", "color": "#002B5B", "products": "CER 559 / CHEMOXY CRC 500 / DECK GUARD 500", "role": "Delivers final colour, gloss/matt finish, UV stability, and chemical durability."}, {"name": "Sealer Coat", "spec": "Lock-In Seal Layer", "color": "#00AEEF", "products": "Novolac Sealer / Chemoxy CRC", "role": "Encapsulates broadcast aggregates for an impervious, easy-to-clean surface."}, {"name": "Aggregate Broadcast", "spec": "Quartz Sand / Anti-Slip Grains", "color": "#D97706", "products": "SQ SAND 100 / 50150 / 1632 / 3080 / Anti Slip Grains", "role": "Creates high-build thickness, slip resistance, and extreme mechanical toughness."}, {"name": "Primer Coat", "spec": "Epoxy Adhesion Primer", "color": "#10B981", "products": "CER 557 + CEH 720 / CHEMOGUARD PRIME", "role": "Deeply wets and bonds to the concrete substrate."}, {"name": "Substrate", "spec": "Prepared Concrete", "color": "#64748B", "products": "Prepared Industrial Slab", "role": "Mechanically profiled structural concrete base."}]}, {"id": "coving-system", "title": "Coving System", "summary": "Concrete → Polyurethane Self-Levelling Epoxy → Coving System (3\"×3\")", "layers": [{"name": "Coving System (3\"×3\" Radius)", "spec": "Wall-to-Floor Hygienic Curve", "color": "#B5381A", "products": "CHEMOXY 20 SF + CHEMOCOVE 25 + CHEMOXY 22 / 23", "role": "Eliminates 90° dust traps at wall-floor junctions for pharma & food cleanrooms."}, {"name": "Polyurethane / Self-Levelling Epoxy", "spec": "Seamless Floor Body", "color": "#00AEEF", "products": "CER 559 Topcoats / Chemocrete TC", "role": "Continuous, jointless floor membrane merging cleanly into the coving radius."}, {"name": "Concrete Wall & Slab", "spec": "Structural Junction", "color": "#64748B", "products": "Prepared Masonry & Floor Slab", "role": "Cleaned concrete floor and wall intersection."}]}, {"id": "polymer-formulation", "title": "Polymer Floor Formulation", "summary": "Resin + Hardener + Sand + Pigment → Ready-to-Use System", "layers": [{"name": "Resin (Part A)", "spec": "Pure Liquid Epoxy / PU", "color": "#002B5B", "products": "CER 557 / CER 552 / CER 559", "role": "Primary polymer backbone delivering adhesion, gloss, and chemical resistance."}, {"name": "Hardener (Part B)", "spec": "Modified Amine / PU Curing Agent", "color": "#00AEEF", "products": "CEH 720 / 740 / 7050 / 7618 / 7963", "role": "Cross-links the resin at precise R:H weight ratios for mechanical strength."}, {"name": "Graded Sand / Aggregates", "spec": "Quartz & Talc Fillers", "color": "#D97706", "products": "SQ FINE POWDER, SQ SAND 100–3080, FINE TALC", "role": "Adds body, compressive strength, thermal stability, and anti-skid texture."}, {"name": "Pigments", "spec": "1K Colourants", "color": "#B5381A", "products": "EPOXY PIGMENT / PU & EPU PIGMENT", "role": "Provides uniform industrial colour coding, safety lines, and aesthetic finish."}]}]};
+    const GALLERY_ITEMS = [{"key": "proj_green", "title": "Pharmaceutical Clean Room Epoxy", "cat": "industrial", "tag": "Epoxy Self-Levelling", "src": "Reso/projects/green-epoxy.jpg"}, {"key": "proj_yellow", "title": "Industrial Safety & Warehouse Coating", "cat": "industrial", "tag": "PU / Epoxy Flooring", "src": "Reso/projects/yellow-epoxy.jpg"}, {"key": "proj_white", "title": "High-Gloss Hygienic Production Floor", "cat": "industrial", "tag": "Chemoxy HG", "src": "Reso/projects/white-epoxy.jpg"}, {"key": "proj_4", "title": "Heavy-Duty Manufacturing Bay", "cat": "industrial", "tag": "EPU Screed", "src": "Reso/projects/proj4.jpg"}, {"key": "proj_5", "title": "Commercial Facility Seamless Floor", "cat": "commercial", "tag": "Decorative System", "src": "Reso/projects/proj5.jpg"}, {"key": "waterproof", "title": "Terrace & Structural Waterproofing", "cat": "waterproofing", "tag": "Chemoxy PROOF 2K", "src": "Reso/waterproof.jpg"}];
+
+    const state = {
+      activeCategory: 'all',
+      searchQuery: '',
+      activeServiceId: SITE_DATA.services[0].id,
+      activeArchId: SITE_DATA.architectures[0].id,
+      activeLayerIdx: 0,
+      galleryFilter: 'all'
+    };
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const txt = document.getElementById('toastMsg');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 4200);
+    }
+
+    function renderCoreOfferings() {
+      const grid = document.getElementById('coreOfferingsGrid');
+      grid.innerHTML = SITE_DATA.coreOfferings.map(o => `
+        <button type="button" data-service="${o.serviceId}" class="offering-card text-left bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl p-4 backdrop-blur-sm transition group">
+          <div class="flex items-center gap-2.5 mb-1.5">
+            <div class="w-8 h-8 rounded-lg bg-cyanbrand/20 text-cyanbrand flex items-center justify-center shrink-0 group-hover:bg-cyanbrand group-hover:text-navy-dark transition">
+              <i data-lucide="${o.icon}" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-heading font-bold text-white text-sm leading-snug">${o.title}</h3>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">${o.desc}</p>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.offering-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeServiceId = btn.dataset.service;
+          renderServices();
+          document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderAbout() {
+      document.getElementById('aboutProfile').textContent = SITE_DATA.about.profile;
+      document.getElementById('aboutMission').textContent = SITE_DATA.about.mission;
+      document.getElementById('aboutTeam').textContent = SITE_DATA.about.team;
+      document.getElementById('teamRolesWrap').innerHTML = SITE_DATA.about.teamRoles.map(r =>
+        `<span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-navy">${r}</span>`
+      ).join('');
+    }
+
+    function renderCategoryPills() {
+      const wrap = document.getElementById('categoryPills');
+      const allBtn = `<button type="button" data-cat="all" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${state.activeCategory === 'all' ? 'bg-navy text-white shadow-sm' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'}">All Categories (${SITE_DATA.products.length})</button>`;
+      const catBtns = SITE_DATA.categories.map(c => {
+        const count = SITE_DATA.products.filter(p => p.cat === c.id).length;
+        const active = state.activeCategory === c.id;
+        return `<button type="button" data-cat="${c.id}" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${active ? 'bg-navy text-white shadow-sm' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'}">${c.name} (${count})</button>`;
+      }).join('');
+      wrap.innerHTML = allBtn + catBtns;
+
+      wrap.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.cat;
+          renderCategoryPills();
+          renderProductsTable();
+        });
+      });
+    }
+
+    function renderProductsTable() {
+      const tbody = document.getElementById('productTableBody');
+      const q = state.searchQuery.trim().toLowerCase();
+      const catMap = Object.fromEntries(SITE_DATA.categories.map(c => [c.id, c.name]));
+
+      const filtered = SITE_DATA.products.filter(p => {
+        const matchCat = state.activeCategory === 'all' || p.cat === state.activeCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        return (
+          String(p.sr).includes(q) ||
+          p.name.toLowerCase().includes(q) ||
+          p.hardener.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.ratio.toLowerCase().includes(q) ||
+          (catMap[p.cat] || '').toLowerCase().includes(q)
+        );
+      });
+
+      document.getElementById('productCountLabel').textContent = `Showing ${filtered.length} of ${SITE_DATA.products.length} products`;
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-500">No products match "${state.searchQuery}". Try clearing your search or switching category.</td></tr>`;
+        return;
+      }
+
+      let html = '';
+      let lastCat = null;
+      filtered.forEach(p => {
+        if (state.activeCategory === 'all' && p.cat !== lastCat) {
+          lastCat = p.cat;
+          html += `<tr class="bg-slate-100/90"><td colspan="7" class="py-2 px-4 text-xs font-extrabold uppercase tracking-wider text-terracotta">${catMap[p.cat]}</td></tr>`;
+        }
+        const estBtn = p.covVal
+          ? `<button type="button" data-est="${p.sr}" class="est-btn px-2.5 py-1 rounded-lg bg-cyanbrand/15 hover:bg-cyanbrand text-navy-dark text-xs font-semibold transition">Estimate</button>`
+          : '';
+        html += `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3 px-4 font-semibold text-slate-500">${p.sr}</td>
+            <td class="py-3 px-4 font-bold text-navy whitespace-nowrap">${p.name}</td>
+            <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${p.hardener}</td>
+            <td class="py-3 px-4 text-slate-700">${p.desc}</td>
+            <td class="py-3 px-4 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-navy font-semibold text-xs">${p.ratio}</span></td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium text-slate-700">${p.coverage}</td>
+            <td class="py-3 px-4 whitespace-nowrap text-right">
+              <div class="inline-flex items-center gap-1.5">
+                ${estBtn}
+                <button type="button" data-quote="${p.name}${p.hardener !== '—' ? ' + ' + p.hardener : ''}" class="quote-btn px-2.5 py-1 rounded-lg bg-navy/10 hover:bg-navy text-navy hover:text-white text-xs font-semibold transition">Quote</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+
+      tbody.querySelectorAll('.est-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sel = document.getElementById('calcProduct');
+          sel.value = btn.dataset.est;
+          updateCalculator();
+          document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+      tbody.querySelectorAll('.quote-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          prefillQuote(btn.dataset.quote);
+        });
+      });
+    }
+
+    function prefillQuote(itemLabel, extraMsg) {
+      const interest = document.getElementById('qInterest');
+      const msg = document.getElementById('qMessage');
+      if (interest) interest.value = itemLabel;
+      if (extraMsg && msg) msg.value = extraMsg;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      showToast('Pre-filled quote form for ' + itemLabel);
+    }
+
+    // Calculator
+    function initCalculator() {
+      const sel = document.getElementById('calcProduct');
+      const catMap = Object.fromEntries(SITE_DATA.categories.map(c => [c.id, c.name]));
+      const calcProducts = SITE_DATA.products.filter(p => p.covVal !== null);
+
+      const grouped = {};
+      calcProducts.forEach(p => {
+        if (!grouped[p.cat]) grouped[p.cat] = [];
+        grouped[p.cat].push(p);
+      });
+
+      sel.innerHTML = Object.entries(grouped).map(([catId, items]) => `
+        <optgroup label="${catMap[catId]}">
+          ${items.map(p => `<option value="${p.sr}">[#${p.sr}] ${p.name}${p.hardener !== '—' ? ' / ' + p.hardener : ''} — ${p.desc} (${p.coverage})</option>`).join('')}
+        </optgroup>
+      `).join('');
+
+      ['calcProduct', 'calcAmount', 'calcUnit', 'calcCoats', 'calcWastage'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateCalculator);
+        document.getElementById(id).addEventListener('change', updateCalculator);
+      });
+
+      document.getElementById('sendEstimateBtn').addEventListener('click', () => {
+        const p = SITE_DATA.products.find(x => String(x.sr) === sel.value);
+        if (!p) return;
+        const totalTxt = document.getElementById('calcTotalQty').textContent;
+        const amount = document.getElementById('calcAmount').value;
+        const unitSel = document.getElementById('calcUnit');
+        const unitTxt = p.covUnit === 'm_kg' ? 'linear meters' : unitSel.options[unitSel.selectedIndex].text;
+        const coats = document.getElementById('calcCoats').value;
+        const label = p.name + (p.hardener !== '—' ? ' + ' + p.hardener : '');
+        const summary = `Estimated requirement for ${label}: ${totalTxt} (for ${amount} ${unitTxt}, ${coats} coat(s), ratio ${p.ratio}). Please share pricing and technical data sheet.`;
+        prefillQuote(label, summary);
+      });
+
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      const sel = document.getElementById('calcProduct');
+      const p = SITE_DATA.products.find(x => String(x.sr) === sel.value);
+      if (!p) return;
+
+      const unitEl = document.getElementById('calcUnit');
+      const amtLabel = document.getElementById('calcAmountLabel');
+      const isLinear = p.covUnit === 'm_kg';
+
+      if (isLinear) {
+        amtLabel.textContent = 'Linear Length (meters)';
+        unitEl.disabled = true;
+      } else {
+        amtLabel.textContent = 'Surface Area';
+        unitEl.disabled = false;
+      }
+
+      const rawAmt = Math.max(0, parseFloat(document.getElementById('calcAmount').value) || 0);
+      const coats = Math.max(1, parseInt(document.getElementById('calcCoats').value, 10) || 1);
+      const wastage = Math.max(0, parseFloat(document.getElementById('calcWastage').value) || 0);
+
+      let effectiveMeasure = rawAmt;
+      if (!isLinear && unitEl.value === 'sqft') {
+        effectiveMeasure = rawAmt / 10.7639;
+      }
+
+      const totalUnits = (effectiveMeasure / p.covVal) * coats * (1 + wastage / 100);
+      const unitWord = p.covUnit === 'm2_kit' ? 'Kits' : (p.covUnit === 'm2_l' ? 'Liters' : 'kg');
+
+      document.getElementById('calcResTitle').textContent = p.name + (p.hardener !== '—' ? ' + ' + p.hardener : '');
+      document.getElementById('calcResDesc').textContent = p.desc;
+      document.getElementById('calcResRatioBadge').textContent = 'Ratio (R:H): ' + p.ratio;
+
+      const displayTotal = p.covUnit === 'm2_kit'
+        ? `${Math.ceil(totalUnits)} Kits (${totalUnits.toFixed(1)} exact)`
+        : `${totalUnits.toFixed(1)} ${unitWord}`;
+      document.getElementById('calcTotalQty').textContent = displayTotal;
+      document.getElementById('calcCoverageNote').textContent = `Based on ${p.coverage} × ${coats} coat(s)`;
+
+      const ratioMatch = p.ratio.match(/^(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)$/);
+      const barWrap = document.getElementById('calcRatioBarWrap');
+      if (ratioMatch && unitWord === 'kg') {
+        const rPart = parseFloat(ratioMatch[1]);
+        const hPart = parseFloat(ratioMatch[2]);
+        const sum = rPart + hPart;
+        const rWeight = totalUnits * (rPart / sum);
+        const hWeight = totalUnits * (hPart / sum);
+        const rPct = (rPart / sum) * 100;
+        const hPct = (hPart / sum) * 100;
+
+        document.getElementById('calcResinQty').textContent = `${rWeight.toFixed(1)} kg`;
+        document.getElementById('calcHardenerQty').textContent = `${hWeight.toFixed(1)} kg`;
+        document.getElementById('calcResinPct').textContent = `${rPct.toFixed(1)}% by weight (${rPart} parts)`;
+        document.getElementById('calcHardenerPct').textContent = `${hPct.toFixed(1)}% by weight (${hPart} parts)`;
+        document.getElementById('calcBarLeft').textContent = `Resin: ${rPct.toFixed(0)}%`;
+        document.getElementById('calcBarRight').textContent = `Hardener: ${hPct.toFixed(0)}%`;
+        document.getElementById('calcBarResin').style.width = `${rPct}%`;
+        document.getElementById('calcBarHardener').style.width = `${hPct}%`;
+        barWrap.classList.remove('hidden');
+      } else {
+        document.getElementById('calcResinQty').textContent = p.ratio;
+        document.getElementById('calcHardenerQty').textContent = p.ratio === '1K' ? 'Single Pack' : 'Pre-Measured';
+        document.getElementById('calcResinPct').textContent = p.ratio === '1K' ? 'Ready-to-use 1K product' : 'Factory pre-weighed pack';
+        document.getElementById('calcHardenerPct').textContent = 'No manual weighing needed';
+        barWrap.classList.add('hidden');
+      }
+    }
+
+    // Services
+    function renderServices() {
+      const tabs = document.getElementById('serviceTabs');
+      const panel = document.getElementById('serviceDetailPanel');
+
+      tabs.innerHTML = SITE_DATA.services.map((s, i) => {
+        const active = s.id === state.activeServiceId;
+        return `
+          <button type="button" data-sid="${s.id}" class="svc-tab shrink-0 lg:shrink text-left px-4 py-3 rounded-2xl border transition flex items-center justify-between gap-2 ${active ? 'bg-navy text-white border-navy shadow-md' : 'bg-white text-slate-700 border-slate-200 hover:border-navy/40'}">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider ${active ? 'text-cyanbrand' : 'text-slate-400'}">0${i + 1}</div>
+              <div class="font-heading font-bold text-sm whitespace-nowrap lg:whitespace-normal">${s.shortTitle}</div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 hidden lg:block ${active ? 'text-cyanbrand' : 'text-slate-300'}"></i>
+          </button>
+        `;
+      }).join('');
+
+      tabs.querySelectorAll('.svc-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeServiceId = btn.dataset.sid;
+          renderServices();
+        });
+      });
+
+      const svc = SITE_DATA.services.find(s => s.id === state.activeServiceId) || SITE_DATA.services[0];
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-5 border-b border-slate-200">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-terracotta-light text-terracotta text-xs font-bold mb-2">${svc.badge}</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-navy">${svc.title}</h3>
+          </div>
+          <button type="button" id="svcQuoteBtn" class="px-4 py-2 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-bold transition">Request Service Quote</button>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed mt-4">${svc.description}</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+            <h4 class="font-heading font-bold text-navy text-sm mb-3 flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Key Benefits &amp; Features</h4>
+            <ul class="space-y-2 text-sm text-slate-700">
+              ${svc.benefits.map(b => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyanbrand-dark mt-2 shrink-0"></span><span>${b}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+            <h4 class="font-heading font-bold text-navy text-sm mb-3 flex items-center gap-2"><i data-lucide="factory" class="w-4 h-4 text-terracotta"></i> Recommended Applications</h4>
+            <div class="flex flex-wrap gap-2">
+              ${svc.recommendedFor.map(r => `<span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-navy">${r}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 bg-navy/5 rounded-2xl p-5 border border-navy/10">
+          <h4 class="font-heading font-bold text-navy text-sm mb-3 flex items-center gap-2"><i data-lucide="list-ordered" class="w-4 h-4 text-navy"></i> Step-by-Step Application Method</h4>
+          <ol class="space-y-2.5 text-sm text-slate-700">
+            ${svc.applicationMethod.map((step, idx) => `
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                <span>${step}</span>
+              </li>
+            `).join('')}
+          </ol>
+        </div>
+      `;
+
+      document.getElementById('svcQuoteBtn').addEventListener('click', () => prefillQuote(svc.title));
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // System Architectures SVG
+    function renderArchitectures() {
+      const tabs = document.getElementById('archTabs');
+      tabs.innerHTML = SITE_DATA.architectures.map(a => {
+        const active = a.id === state.activeArchId;
+        return `<button type="button" data-aid="${a.id}" class="arch-tab px-3.5 py-2 rounded-xl text-xs font-bold transition ${active ? 'bg-navy text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${a.title}</button>`;
+      }).join('');
+
+      tabs.querySelectorAll('.arch-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeArchId = btn.dataset.aid;
+          state.activeLayerIdx = 0;
+          renderArchitectures();
+        });
+      });
+
+      const arch = SITE_DATA.architectures.find(a => a.id === state.activeArchId) || SITE_DATA.architectures[0];
+      const n = arch.layers.length;
+      const svgH = n * 62 + 44;
+
+      const svgLayers = arch.layers.map((layer, idx) => {
+        const y = 18 + idx * 58;
+        const active = idx === state.activeLayerIdx;
+        const stroke = active ? '#002B5B' : '#FFFFFF';
+        const strokeW = active ? 3 : 1.5;
+        return `
+          <g class="layer-interactive" data-lidx="${idx}">
+            <polygon points="40,${y + 22} 210,${y} 380,${y + 22} 210,${y + 44}" fill="${layer.color}" stroke="${stroke}" stroke-width="${strokeW}" opacity="${active ? '1' : '0.88'}" />
+            <polygon points="40,${y + 22} 210,${y + 44} 210,${y + 56} 40,${y + 34}" fill="${layer.color}" filter="brightness(0.82)" stroke="${stroke}" stroke-width="1" />
+            <polygon points="380,${y + 22} 210,${y + 44} 210,${y + 56} 380,${y + 34}" fill="${layer.color}" filter="brightness(0.68)" stroke="${stroke}" stroke-width="1" />
+            <text x="210" y="${y + 26}" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-size="11.5" font-weight="700">${layer.name}</text>
+          </g>
+        `;
+      }).join('');
+
+      document.getElementById('archSvgContainer').innerHTML = `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-center text-navy mb-2">${arch.summary}</div>
+          <svg viewBox="0 0 420 ${svgH}" class="w-full h-auto" role="img" aria-label="${arch.title} Layer Diagram">
+            ${svgLayers}
+          </svg>
+        </div>
+      `;
+
+      document.querySelectorAll('#archSvgContainer .layer-interactive').forEach(el => {
+        el.addEventListener('click', () => {
+          state.activeLayerIdx = parseInt(el.dataset.lidx, 10);
+          renderArchitectures();
+        });
+      });
+
+      document.getElementById('archLayersList').innerHTML = arch.layers.map((layer, idx) => {
+        const active = idx === state.activeLayerIdx;
+        return `
+          <button type="button" data-lidx="${idx}" class="arch-layer-card w-full text-left p-4 rounded-2xl border transition ${active ? 'bg-white border-navy shadow-md ring-2 ring-cyanbrand/30' : 'bg-white/60 border-slate-200 hover:bg-white'}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${layer.color}"></span>
+                <span class="font-heading font-bold text-navy text-sm">${layer.name}</span>
+              </div>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${layer.spec}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${layer.role}</p>
+            <div class="text-[11px] font-semibold text-terracotta mt-1.5">Chemtech Products: ${layer.products}</div>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.arch-layer-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeLayerIdx = parseInt(btn.dataset.lidx, 10);
+          renderArchitectures();
+        });
+      });
+    }
+
+    // Gallery
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      const items = state.galleryFilter === 'all'
+        ? GALLERY_ITEMS
+        : GALLERY_ITEMS.filter(g => g.cat === state.galleryFilter);
+
+      grid.innerHTML = items.map((g, idx) => `
+        <button type="button" data-gidx="${idx}" class="gal-card group text-left bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="aspect-[16/10] overflow-hidden bg-slate-200">
+            <img src="${g.src}" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          </div>
+          <div class="p-4 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-terracotta">${g.tag}</div>
+              <div class="font-heading font-bold text-navy text-sm mt-0.5">${g.title}</div>
+            </div>
+            <i data-lucide="maximize-2" class="w-4 h-4 text-slate-400 group-hover:text-navy shrink-0"></i>
+          </div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.gal-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = items[parseInt(btn.dataset.gidx, 10)];
+          if (!item) return;
+          document.getElementById('lbImg').src = item.src;
+          document.getElementById('lbImg').alt = item.title;
+          document.getElementById('lbTitle').textContent = item.title;
+          document.getElementById('lbTag').textContent = item.tag;
+          document.getElementById('lightboxModal').classList.remove('hidden');
+        });
+      });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCoreOfferings();
+      renderAbout();
+      renderCategoryPills();
+      renderProductsTable();
+      initCalculator();
+      renderServices();
+      renderArchitectures();
+      renderGallery();
+
+      // Search listener
+      document.getElementById('productSearch').addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        renderProductsTable();
+      });
+
+      // Before/After slider
+      const baRange = document.getElementById('baRange');
+      baRange.addEventListener('input', e => {
+        const v = e.target.value;
+        document.getElementById('baAfterWrap').style.clipPath = `inset(0 0 0 ${v}%)`;
+        document.getElementById('baLine').style.left = `${v}%`;
+      });
+
+      // Gallery filters
+      document.querySelectorAll('.gal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.galleryFilter = btn.dataset.filter;
+          document.querySelectorAll('.gal-btn').forEach(b => {
+            const act = b === btn;
+            b.className = `gal-btn px-3.5 py-1.5 rounded-full text-xs font-semibold ${act ? 'bg-navy text-white' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'}`;
+          });
+          renderGallery();
+        });
+      });
+
+      // Lightbox close
+      document.getElementById('lbClose').addEventListener('click', () => {
+        document.getElementById('lightboxModal').classList.add('hidden');
+      });
+      document.getElementById('lightboxModal').addEventListener('click', e => {
+        if (e.target.id === 'lightboxModal') e.currentTarget.classList.add('hidden');
+      });
+
+      // Mobile menu
+      const mBtn = document.getElementById('mobileMenuBtn');
+      const mMenu = document.getElementById('mobileMenu');
+      mBtn.addEventListener('click', () => mMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(a => {
+        a.addEventListener('click', () => mMenu.classList.add('hidden'));
+      });
+
+      // Quote Form
+      const form = document.getElementById('quoteForm');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('qName').value.trim();
+        const email = document.getElementById('qEmail').value.trim();
+        const phone = document.getElementById('qPhone').value.trim();
+        const productOrService = document.getElementById('qInterest').value.trim();
+        const message = document.getElementById('qMessage').value.trim();
+        if (!name || !email || !phone || !message) {
+          showToast('Please fill in all required fields.');
+          return;
+        }
+        
+        if (window.emailjs) {
+          try {
+            window.emailjs.init("LTWmHe-fQx5R8YbZj");
+            window.emailjs.send('service_tlj13aq', 'template_3u6s00q', {
+              admin_email: 'chemtechcoating@gmail.com',
+              from_name: name,
+              from_email: email,
+              phone: phone,
+              service: productOrService,
+              message: message
+            });
+            window.emailjs.send('service_tlj13aq', 'template_2y4rsbp', {
+              email: email,
+              name: name
+            });
+          } catch (err) {
+            console.warn('EmailJS fallback:', err);
+          }
+        }
+        showToast('Quote request submitted! Our technical team will reach out shortly.', 'success');
+        form.reset();
+        
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+      const target = document.querySelector('#services');
+      if (target) target.scrollIntoView({ behavior: 'instant' });
+    });
+  </script>
+</body>
+</html>
